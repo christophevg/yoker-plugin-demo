@@ -27,8 +27,8 @@ keywords = ["agent", "llm", "ollama", "ai", "harness", "yoker", "plugin"]
 dependencies = [
   # The full user chain via the umbrella's published extra: yoker-core SDK
   # + the yoker-cli chat app + the `yoker` console script. A fresh clone
-  # needs only `uv run yoker-cli chat` — uv resolves these from PyPI.
-  "yoker[cli]>=0.15,<0.16",
+  # needs only `uv run yoker cli chat` — uv resolves these from PyPI.
+  "yoker[cli]>=0.15",
 ]
 
 [dependency-groups]
@@ -44,15 +44,6 @@ dev = [
   "twine>=6.0.0",
   "coveralls>=3.3.0",
 ]
-
-[tool.uv.sources]
-# DEV-ONLY path links (never published): resolve the chain to sibling
-# checkouts for local dev; uv strips [tool.uv.sources] from resolution
-# when building/publishing (STANDARDS.md). The runtime requirement above
-# (yoker[cli]>=0.15,<0.16) is what a fresh clone resolves from PyPI.
-yoker = { path = "../", editable = true }
-yoker-core = { path = "../yoker-core", editable = true }
-yoker-cli = { path = "../yoker-cli", editable = true }
 
 [project.urls]
 Homepage = "https://github.com/christophevg/yoker-plugin-demo"
