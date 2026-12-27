@@ -1,7 +1,6 @@
 ---
 name: demo
 description: A demonstration agent for testing the plugin system
-model: llama3.2:latest
 tools:
   - existence
   - list

@@ -38,17 +38,18 @@ With **pip** instead of uv:
 
 What happens: the repo's own `yoker.toml` enables yoker and pre-trusts the
 `yoker_plugin_demo` plugin (no `[y/N]` prompt); `--agent-name demo` selects
-the plugin's demo agent (from `agents/demo.md`, `llama3.2:latest`) as the
-session persona. One session then shows all three plugin surfaces: the
-**echo tool** executes, the **greeting skill** answers, and the **demo
-agent** hosts the conversation. Run `yoker cli` *without* the flag to
-explore with the default agent — the plugin's tools and skills stay loaded.
+the plugin's demo agent (from `agents/demo.md`) as the session persona.
+One session then shows all three plugin surfaces: the **echo tool**
+executes, the **greeting skill** answers, and the **demo agent** hosts the
+conversation. Run `yoker cli` *without* the flag to explore with the
+default agent — the plugin's tools and skills stay loaded.
 
-> **Backend**: ollama must be running (`llama3.2:latest` in the demo agent's
-> definition). First run with no `~/.yoker.toml` opens the bootstrap wizard
-> to configure it interactively. The transcript is illustrative — the
-> interactive UI's exact panel text may differ slightly; your screenshot
-> will replace it.
+> **Backend**: ollama must be running; the demo agent uses whichever model
+> your `~/.yoker.toml` configures (plugin agent definitions inherit the
+> user's backend — no model pin in the skeleton). First run with no
+> `~/.yoker.toml` opens the bootstrap wizard to configure it interactively.
+> The transcript is illustrative — the interactive UI's exact panel text
+> may differ slightly; your screenshot will replace it.
 
 ---
 
