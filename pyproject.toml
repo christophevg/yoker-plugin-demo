@@ -1,0 +1,112 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yoker-plugin-demo"
+version = "0.1.0"
+description = "Reference plugin skeleton for Yoker — shows how to build a plugin with tools, skills, agents, typed tool config, and pipeline hooks"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Christophe VG", email = "contact@christophe.vg"}
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+keywords = ["agent", "llm", "ollama", "ai", "harness", "yoker", "plugin"]
+
+dependencies = [
+  "yoker-core>=0.15,<0.16",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+  "pytest-asyncio>=0.23.0",
+  "mypy>=1.13.0",
+  "ruff>=0.8.0",
+  "tox>=4.24.1",
+  "tox-uv>=1.26",
+  "build>=1.0.0",
+  "twine>=6.0.0",
+  "coveralls>=3.3.0",
+]
+
+[tool.uv.sources]
+# DEV-ONLY path link (never published): resolves yoker-core to the sibling
+# checkout for local dev; uv strips [tool.uv.sources] from the sdist/wheel
+# resolution when building/publishing (STANDARDS.md). The runtime requirement
+# above (yoker-core>=0.15,<0.16) is what a published install resolves.
+yoker-core = { path = "../yoker-core", editable = true }
+
+[project.urls]
+Homepage = "https://github.com/christophevg/yoker-plugin-demo"
+Documentation = "https://github.com/christophevg/yoker-plugin-demo#readme"
+Repository = "https://github.com/christophevg/yoker-plugin-demo"
+Issues = "https://github.com/christophevg/yoker-plugin-demo/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["yoker_plugin_demo"]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v --cov=yoker_plugin_demo --cov-report=term-missing"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = ["yoker.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+indent-width = 2
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # flake8-bugbear
+  "C4",  # flake8-comprehensions
+  "UP",  # pyupgrade
+]
+ignore = [
+  "E501",  # line too long (handled by formatter)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["yoker_plugin_demo", "yoker"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

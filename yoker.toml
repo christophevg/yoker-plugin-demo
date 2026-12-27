@@ -1,0 +1,6 @@
+[context]
+files = ["AGENTS.md"]
+
+[github]
+owner = "christophevg"
+repo = "yoker-plugin-demo"
