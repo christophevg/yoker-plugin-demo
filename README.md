@@ -5,46 +5,53 @@ The reference plugin skeleton for [Yoker](https://github.com/christophevg/yoker)
 ## Minimal Survival Commands
 
 ```console
-% git clone https://github.com/christophevg/yoker-plugin-demo
-% cd yoker-plugin-demo
-% make env-dev        # installs yoker-core (published floor) + dev tooling
-% make test           # loads the plugin through the REAL yoker plugin loader,
-                      # verifies the manifest (tools, skills, agents, hooks)
-                      # and executes the echo tool — no model needed
-```
+% pip install "yoker[cli]"                    # the umbrella + the chat CLI
+% pip install yoker-plugin-demo               # the reference plugin (this repo)
 
-If `make test` is green, the skeleton yokes: the plugin loads, all declared
-components resolve, and the reference tool runs. That is ~45 seconds from
-`git clone` to a working plugin.
+% cat > yoker.toml <<'EOF'
+enabled = true               # acknowledge: an LLM agent gets tool access
 
-### See it in a real session
+[agent]                      # run the demo plugin's agent
+name = "yoker_plugin_demo:demo"
 
-Requires a configured backend (ollama by default; first `yoker-cli chat`
-run bootstraps the configuration):
-
-```console
-% uv run yoker-cli chat --with yoker_plugin_demo
-confirm loading plugin yoker_plugin_demo [y/N]: y    # one-time per session trust
-yoker> /greeting                                     # the greeting skill
-yoker> use the echo tool to echo "hello plugin"      # the echo tool
-```
-
-(Umbrella surface: identical via `yoker cli chat --with yoker_plugin_demo`.)
-
-To trust the plugin permanently instead of confirming per run:
-
-```toml
-# yoker.toml
-[plugins]
+[plugins]                    # the plugin ecosystem
 enabled = true
+packages = ["yoker_plugin_demo"]
 
 [plugins.trusted]
-yoker_plugin_demo = true
+yoker_plugin_demo = true     # load-trust the demo plugin (one-time)
+EOF
+
+% yoker-cli chat              # ollama must be running; first run bootstraps config
+  ⏺ Plugin: yoker_plugin_demo — Tools: echo, Skills: greeting, Agents: demo
+  ⏺ Agent: demo — friendly demo agent that can echo messages and greet users
+
+yoker> use the echo tool to echo "hello plugin"
+⏺ yoker_plugin_demo:echo("hello plugin") → Echo: hello plugin
+
+yoker> /greeting
+⏺ Greetings! I'm the demo plugin's greeting skill, here to show how plugins
+  can provide skills. How can I assist you today?
+
+yoker> hello demo agent
+⏺ (the demo agent responds as itself — persona from agents/demo.md)
 ```
+
+Three plugin surfaces in one session: the **echo tool** executes, the
+**greeting skill** answers, and the **demo agent** is the session's persona.
+No `[y/N]` trust prompt appears — `yoker.toml` pre-trusts the plugin
+(`[plugins.trusted]`), so the above is unattended. On the umbrella surface
+the same session is `yoker cli chat`.
+
+> **Backend**: ollama by default (`llama3.2:latest` in the demo agent's
+> definition). First `yoker-cli chat` run with no `~/.yoker.toml` opens the
+> bootstrap wizard to configure it interactively. The transcript is
+> illustrative — the interactive UI's exact panel text may differ slightly.
 
 ---
 
-The rest of this README covers the reference surface in depth.
+The rest of this README covers the reference surface: the skeleton's
+components, typed tool configuration, and pipeline hooks.
 
 ## Components
 
@@ -166,6 +173,17 @@ to a per-turn approval panel:
 | Load-trusted, **no** `[tools.yoker_plugin_demo]` flags | Plugin loads and the observation hook is installed, but **nothing visible** — its logs are INFO level; set `[logging] level = "INFO"` to see them. |
 | Demo flags set, **no** `auto_approve` | Every turn shows the **"Pipeline hook"** approval panel (`y`/`N`); the answer is reflected in the `⟐` summary line (`allowed`/`skipped`). |
 | Demo flags set **and** `auto_approve` set | No prompt — `⟐ yoker_plugin_demo: +1 addendum, +1 ephemeral` appears directly. This is the auto-approve path: adding `auto_approve` is what removes the panel. |
+
+## Hacking on this repo
+
+```console
+% git clone https://github.com/christophevg/yoker-plugin-demo
+% cd yoker-plugin-demo
+% make env-dev
+% make test     # the skeleton loads through the real yoker plugin loader,
+                # manifest shape verified, echo tool executed (no model)
+% make check    # format, lint, typecheck
+```
 
 ## Structure
 
