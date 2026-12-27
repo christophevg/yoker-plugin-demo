@@ -3599,7 +3599,7 @@ dev = [
     { name = "tox-uv", specifier = ">=1.26" },
     { name = "twine", specifier = ">=6.0.0" },
     { name = "types-pyyaml", specifier = ">=6.0" },
-    { name = "yoker-plugin-demo", editable = "../yoker-core/examples/plugins/demo" },
+    { name = "yoker-plugin-synthetic", editable = "../yoker-core/tests/fixtures/plugins/synthetic" },
 ]
 
 [[package]]

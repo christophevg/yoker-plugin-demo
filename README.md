@@ -1,8 +1,50 @@
-# yoker-plugin-demo
+# Yoker Plugin Demo
 
-**The reference plugin skeleton for [Yoker](https://github.com/christophevg/yoker-core)** — shows how to build a Yoker plugin that provides tools, skills, and agents, including a typed tool configuration class (`config_class`) and pipeline hook factories.
+The reference plugin skeleton for [Yoker](https://github.com/christophevg/yoker) — shows how to build a plugin that provides **tools, skills, and agents**, including a typed tool configuration class (`config_class`) and pipeline hook factories.
 
-Copy this skeleton to start your own plugin; adapt the manifest, tools, skills, and agents to your needs.
+## Minimal Survival Commands
+
+```console
+% git clone https://github.com/christophevg/yoker-plugin-demo
+% cd yoker-plugin-demo
+% make env-dev        # installs yoker-core (published floor) + dev tooling
+% make test           # loads the plugin through the REAL yoker plugin loader,
+                      # verifies the manifest (tools, skills, agents, hooks)
+                      # and executes the echo tool — no model needed
+```
+
+If `make test` is green, the skeleton yokes: the plugin loads, all declared
+components resolve, and the reference tool runs. That is ~45 seconds from
+`git clone` to a working plugin.
+
+### See it in a real session
+
+Requires a configured backend (ollama by default; first `yoker-cli chat`
+run bootstraps the configuration):
+
+```console
+% uv run yoker-cli chat --with yoker_plugin_demo
+confirm loading plugin yoker_plugin_demo [y/N]: y    # one-time per session trust
+yoker> /greeting                                     # the greeting skill
+yoker> use the echo tool to echo "hello plugin"      # the echo tool
+```
+
+(Umbrella surface: identical via `yoker cli chat --with yoker_plugin_demo`.)
+
+To trust the plugin permanently instead of confirming per run:
+
+```toml
+# yoker.toml
+[plugins]
+enabled = true
+
+[plugins.trusted]
+yoker_plugin_demo = true
+```
+
+---
+
+The rest of this README covers the reference surface in depth.
 
 ## Components
 
@@ -142,35 +184,7 @@ yoker-plugin-demo/
         SKILL.md          # Greeting skill definition
 ```
 
-## Usage
-
-### Installation
-
-```bash
-uv pip install yoker-plugin-demo        # once published
-# or, from a checkout:
-uv pip install -e .
-```
-
-### Verification
-
-```bash
-python -c "import yoker_plugin_demo; print(yoker_plugin_demo.__YOKER_MANIFEST__)"
-```
-
-### Running with the Plugin
-
-```bash
-# requires [plugins] enabled = true and [plugins.trusted] yoker_plugin_demo = true
-uv run yoker --with yoker_plugin_demo --agent-name demo
-
-# The agent can now use:
-# - echo tool (namespaced as "yoker_plugin_demo:echo" when loaded via plugin)
-# - greeting skill (via /greeting)
-# - demo agent definition
-```
-
-### Programmatic Loading
+## Programmatic Loading
 
 Plugin components are discovered via the `load_plugins(config, extra_plugins=())`
 generator (in `yoker.plugins`) and registered through the `register_plugin_*`
