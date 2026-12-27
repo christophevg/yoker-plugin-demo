@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Reference plugin skeleton for Yoker — shows how to build a plugin with tools, skills, agents, typed tool config, and pipeline hooks"
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.14"
 authors = [
   {name = "Christophe VG", email = "contact@christophe.vg"}
 ]

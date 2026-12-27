@@ -10,6 +10,7 @@ pyproject):
 ```console
 % git clone https://github.com/christophevg/yoker-plugin-demo
 % cd yoker-plugin-demo
+% chmod 600 yoker.toml # git clone doesn't preserve this required readability
 % uv run yoker cli --agent-name demo   # first run: syncs deps + bootstraps config
   ...interactive bootstrap wizard (backend: ollama on localhost:11434)...
   ⏺ Plugin: yoker_plugin_demo — Tools: echo · Skills: greeting · Agents: demo

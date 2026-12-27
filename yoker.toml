@@ -1,12 +1,5 @@
 enabled = true                 # acknowledge: an LLM agent gets tool access
 
-[context]                      # harness config (yoker assistant on this repo)
-files = ["AGENTS.md"]
-
-[github]
-owner = "christophevg"
-repo = "yoker-plugin-demo"
-
 [plugins]                      # the reference-plugin demo experience (README)
 enabled = true
 packages = ["yoker_plugin_demo"]
