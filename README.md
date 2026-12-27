@@ -4,26 +4,15 @@ The reference plugin skeleton for [Yoker](https://github.com/christophevg/yoker)
 
 ## Minimal Survival Commands
 
+With **uv** (recommended — dependencies resolve automatically from the
+pyproject):
+
 ```console
-% pip install "yoker[cli]"                    # the umbrella + the chat CLI
-% pip install yoker-plugin-demo               # the reference plugin (this repo)
-
-% cat > yoker.toml <<'EOF'
-enabled = true               # acknowledge: an LLM agent gets tool access
-
-[agent]                      # run the demo plugin's agent
-name = "yoker_plugin_demo:demo"
-
-[plugins]                    # the plugin ecosystem
-enabled = true
-packages = ["yoker_plugin_demo"]
-
-[plugins.trusted]
-yoker_plugin_demo = true     # load-trust the demo plugin (one-time)
-EOF
-
-% yoker-cli chat              # ollama must be running; first run bootstraps config
-  ⏺ Plugin: yoker_plugin_demo — Tools: echo, Skills: greeting, Agents: demo
+% git clone https://github.com/christophevg/yoker-plugin-demo
+% cd yoker-plugin-demo
+% uv run yoker cli --agent-name demo   # first run: syncs deps + bootstraps config
+  ...interactive bootstrap wizard (backend: ollama on localhost:11434)...
+  ⏺ Plugin: yoker_plugin_demo — Tools: echo · Skills: greeting · Agents: demo
   ⏺ Agent: demo — friendly demo agent that can echo messages and greet users
 
 yoker> use the echo tool to echo "hello plugin"
@@ -37,16 +26,29 @@ yoker> hello demo agent
 ⏺ (the demo agent responds as itself — persona from agents/demo.md)
 ```
 
-Three plugin surfaces in one session: the **echo tool** executes, the
-**greeting skill** answers, and the **demo agent** is the session's persona.
-No `[y/N]` trust prompt appears — `yoker.toml` pre-trusts the plugin
-(`[plugins.trusted]`), so the above is unattended. On the umbrella surface
-the same session is `yoker cli chat`.
+With **pip** instead of uv:
 
-> **Backend**: ollama by default (`llama3.2:latest` in the demo agent's
-> definition). First `yoker-cli chat` run with no `~/.yoker.toml` opens the
-> bootstrap wizard to configure it interactively. The transcript is
-> illustrative — the interactive UI's exact panel text may differ slightly.
+```console
+% git clone https://github.com/christophevg/yoker-plugin-demo
+% cd yoker-plugin-demo
+% python -m venv .venv && . .venv/bin/activate
+% pip install "yoker[cli]"             # the umbrella + the chat CLI
+% yoker cli --agent-name demo
+```
+
+What happens: the repo's own `yoker.toml` enables yoker and pre-trusts the
+`yoker_plugin_demo` plugin (no `[y/N]` prompt); `--agent-name demo` selects
+the plugin's demo agent (from `agents/demo.md`, `llama3.2:latest`) as the
+session persona. One session then shows all three plugin surfaces: the
+**echo tool** executes, the **greeting skill** answers, and the **demo
+agent** hosts the conversation. Run `yoker cli` *without* the flag to
+explore with the default agent — the plugin's tools and skills stay loaded.
+
+> **Backend**: ollama must be running (`llama3.2:latest` in the demo agent's
+> definition). First run with no `~/.yoker.toml` opens the bootstrap wizard
+> to configure it interactively. The transcript is illustrative — the
+> interactive UI's exact panel text may differ slightly; your screenshot
+> will replace it.
 
 ---
 
